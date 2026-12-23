@@ -1,0 +1,21 @@
+# avif-decode 3.0.0 (BSD-3-Clause, https://crates.io/crates/avif-decode), unchanged except for this file:
+# the assembler-only speed-ups are optional, so Praxel builds without NASM installed.
+[package]
+name = "avif-decode"
+version = "3.0.0"
+edition = "2024"
+license = "BSD-3-Clause"
+publish = false
+
+[dependencies]
+avif-parse = "2.1"
+bytemuck = "1.25"
+imgref = "1.12"
+log = "0.4"
+quick-error = "2"
+rgb = { version = "0.8.53", features = ["bytemuck"], default-features = false }
+yuv = "0.8.19"
+rav1d = { version = "1.1.0", default-features = false, features = ["bitdepth_8", "bitdepth_16"] }
+
+[features]
+asm = ["rav1d/asm"]

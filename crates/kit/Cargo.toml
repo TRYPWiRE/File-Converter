@@ -1,0 +1,16 @@
+[package]
+name = "kit"
+description = "Themes, fonts and controls shared by TRYPWiRE's Rust apps"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+eframe = { version = "0.31.1", default-features = false, features = ["glow", "x11", "wayland"] }
+egui = "0.31.1"
+egui-phosphor = { version = "0.9", default-features = false, features = ["regular", "fill"] }
+rfd = "0.15"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_UI_WindowsAndMessaging", "Win32_UI_Shell", "Win32_System_Threading", "Win32_Security"] }
+raw-window-handle = "0.6"

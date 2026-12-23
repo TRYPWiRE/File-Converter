@@ -1,0 +1,12 @@
+{
+  "slug": "praxel",
+  "name": "Praxel",
+  "tagline": "Convert, shrink, cut out and collect images",
+  "description": "Ten image tools in one fast app: convert and resize in batches, make and shrink GIFs, grab video frames, cut out backgrounds with AI, and collect pictures from any web page.\n\nPraxel is the new ImageGen, rebuilt from scratch in Rust.",
+  "color": "#7a4dff",
+  "icon": "assets/praxel.png",
+  "link_url": "https://github.com/TRYPWiRE/File-Converter/releases/latest",
+  "link_label": "Download",
+  "github_repo": "TRYPWiRE/File-Converter",
+  "watch_github": true
+}

@@ -1,5 +1,2 @@
-__pycache__/
-*.pyc
-build/
-dist/
-*.spec
+/target
+/release

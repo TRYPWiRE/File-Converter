@@ -1,0 +1,68 @@
+[workspace]
+members = [".", "crates/kit", "crates/media", "crates/webnames", "crates/avif-decode"]
+resolver = "2"
+
+[package]
+name = "praxel"
+description = "Praxel - convert, shrink, cut out and collect images"
+version = "2.0.0"
+edition = "2021"
+license = "MIT"
+authors = ["Tryppy (TRYPWiRE)"]
+
+[[bin]]
+name = "Praxel"
+path = "src/main.rs"
+
+[features]
+# Assembler speed-ups for AVIF; build.bat turns this on when NASM is installed
+asm = ["media/asm"]
+
+[dependencies]
+kit = { path = "crates/kit" }
+media = { path = "crates/media" }
+webnames = { path = "crates/webnames" }
+eframe = { version = "0.31.1", default-features = false, features = ["glow", "x11", "wayland"] }
+egui = "0.31.1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "bmp", "tiff", "ico"] }
+rfd = "0.15"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rayon = "1.10"
+dirs = "6"
+ureq = { version = "2", features = ["native-certs"] }
+sha2 = "0.10"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+base64 = "0.22"
+tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+arboard = { version = "3", default-features = false, features = ["image-data"] }
+# video: MP4/MOV/WebM/MKV with H.264, HEVC, VP8, VP9 and AV1 - Windows' own decoders where it can, pure Rust otherwise
+zvidlib = { version = "0.5", default-features = false, features = ["h264-decoder", "hevc-decoder", "vp8-decoder", "vp9-decoder", "av1-decoder", "hardware"] }
+pollster = "0.4"
+# AI cut-outs: ONNX Runtime, loaded at run time (downloaded once and fingerprint-checked)
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "load-dynamic", "api-24"] }
+
+[target."cfg(windows)".dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_System_SystemInformation"] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true
+
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 3
+
+# quick builds while working on the app: cargo build --profile quick
+[profile.quick]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+strip = false
